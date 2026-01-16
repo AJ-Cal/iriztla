@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=3 uid="uid://dhctt0eaghem3"]
+
+[ext_resource type="Texture2D" uid="uid://bug203wy85600" path="res://haylami (1).png" id="1_dx077"]
+[ext_resource type="FontFile" uid="uid://cfhggohkgb7ql" path="res://KodeMono-Regular.ttf" id="2_r38t4"]
+[ext_resource type="Texture2D" uid="uid://cyb33gontgbme" path="res://slidernormal.png" id="3_08kn7"]
+[ext_resource type="Texture2D" uid="uid://yr0o32bds816" path="res://sliderdisabled.png" id="4_prlou"]
+[ext_resource type="Texture2D" uid="uid://8ug3i0lchg1l" path="res://sliderhighlight.png" id="5_fo6fl"]
+[ext_resource type="Texture2D" uid="uid://bvonwg5a1xpaw" path="res://stick.png" id="6_gvar1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m04ou"]
+size = Vector2(37, 91)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bktk"]
+
+[sub_resource type="Theme" id="Theme_ip5f1"]
+Button/colors/font_color = Color(0.863971, 0.551073, 0.740404, 1)
+Button/colors/font_disabled_color = Color(0.863971, 0.551073, 0.740404, 1)
+Button/colors/font_focus_color = Color(0.868502, 0.562568, 0.747053, 1)
+Button/colors/font_hover_color = Color(0.868502, 0.562568, 0.747053, 1)
+Button/colors/font_hover_pressed_color = Color(0.868502, 0.562568, 0.747053, 1)
+Button/colors/font_outline_color = Color(0.777256, 0.355881, 0.578807, 1)
+Button/colors/font_pressed_color = Color(1, 0.839216, 1, 1)
+Button/fonts/font = ExtResource("2_r38t4")
+Button/styles/disabled = SubResource("StyleBoxEmpty_7bktk")
+CheckBox/fonts/font = ExtResource("2_r38t4")
+LineEdit/colors/caret_color = Color(0.729412, 0.6, 0.760784, 1)
+LineEdit/colors/clear_button_color = Color(0.729412, 0.6, 0.760784, 1)
+LineEdit/colors/clear_button_color_pressed = Color(0.729412, 0.6, 0.760784, 1)
+LineEdit/colors/font_color = Color(0.863971, 0.551073, 0.740404, 1)
+LineEdit/colors/font_outline_color = Color(0.777256, 0.355881, 0.578807, 1)
+LineEdit/colors/font_placeholder_color = Color(0.863971, 0.551073, 0.740404, 1)
+LineEdit/colors/font_selected_color = Color(1, 0.839216, 1, 1)
+LineEdit/colors/font_uneditable_color = Color(0.863971, 0.551073, 0.740404, 1)
+LineEdit/colors/selection_color = Color(0.611765, 0.356863, 0.580392, 1)
+LineEdit/fonts/font = ExtResource("2_r38t4")
+TextEdit/colors/font_color = Color(0.863971, 0.551073, 0.740404, 1)
+TextEdit/colors/font_outline_color = Color(0.777256, 0.355881, 0.578807, 1)
+TextEdit/colors/font_placeholder_color = Color(0.863971, 0.551073, 0.740404, 1)
+TextEdit/colors/font_readonly_color = Color(0.863971, 0.551073, 0.740404, 1)
+TextEdit/colors/font_selected_color = Color(1, 0.839216, 1, 1)
+TextEdit/colors/search_result_color = Color(0.3, 0.3, 0.3, 1)
+TextEdit/colors/selection_color = Color(0.611765, 0.356863, 0.580392, 1)
+TextEdit/colors/word_highlighted_color = Color(1, 0.839216, 1, 1)
+TextEdit/fonts/font = ExtResource("2_r38t4")
+VSlider/icons/grabber = ExtResource("3_08kn7")
+VSlider/icons/grabber_disabled = ExtResource("4_prlou")
+VSlider/icons/grabber_highlight = ExtResource("5_fo6fl")
+VSlider/icons/tick = ExtResource("6_gvar1")
+
+[sub_resource type="Theme" id="Theme_60i2w"]
+default_font = ExtResource("2_r38t4")
+default_font_size = 10
+LineEdit/fonts/font = ExtResource("2_r38t4")
+TextEdit/fonts/font = ExtResource("2_r38t4")
+VBoxContainer/constants/separation = 4
+
+[node name="Haylami" type="Node2D"]
+
+[node name="haylamiArea" type="Area2D" parent="."]
+
+[node name="haylamiSprite" type="Sprite2D" parent="haylamiArea"]
+texture = ExtResource("1_dx077")
+
+[node name="haylamiCollision" type="CollisionShape2D" parent="haylamiArea"]
+shape = SubResource("RectangleShape2D_m04ou")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="haylamiDialogue" type="Panel" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.028
+anchor_top = -0.062
+anchor_right = 0.181
+anchor_bottom = 0.037
+offset_left = -0.256001
+offset_top = 0.176003
+offset_right = -0.512009
+offset_bottom = 0.0240002
+theme = SubResource("Theme_ip5f1")
+
+[node name="haylamiText" type="RichTextLabel" parent="CanvasLayer/haylamiDialogue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.227
+anchor_top = 0.125
+anchor_right = 0.955
+anchor_bottom = 0.875
+offset_left = 0.0480003
+offset_right = -0.0800018
+theme = SubResource("Theme_60i2w")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_r38t4")
+text = "Hello! I am in need of 10 carrots. Could you visit the city and get them for me?"
+
+[node name="haylamiIcon" type="TextureRect" parent="CanvasLayer/haylamiDialogue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.077
+anchor_top = 0.167
+anchor_right = 0.231
+anchor_bottom = 0.5
+offset_left = -0.00800037
+offset_top = -0.0160007
+offset_right = -0.0240002
+
+[node name="haylamiTalk" type="Button" parent="CanvasLayer/haylamiDialogue"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.045
+anchor_top = 0.75
+anchor_right = 0.182
+anchor_bottom = 0.875
+offset_left = 0.0800018
+offset_right = -0.0320015

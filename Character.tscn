@@ -1,0 +1,328 @@
+[gd_scene load_steps=37 format=3 uid="uid://bl33gnh88uvo"]
+
+[ext_resource type="Script" uid="uid://qunxsdh6s3uh" path="res://character.gd" id="1_i8md4"]
+[ext_resource type="Script" uid="uid://b1rwjcfeq3vpe" path="res://player_character.gd" id="1_lcuhw"]
+[ext_resource type="Texture2D" uid="uid://bkfuvlferhw5c" path="res://irirenaleft.png" id="2_lcuhw"]
+[ext_resource type="Texture2D" uid="uid://boeyigecdtoq8" path="res://irirenaleftwalk.png" id="3_atbvg"]
+[ext_resource type="Script" uid="uid://cuypqo5asorgr" path="res://health_bar.gd" id="4_atbvg"]
+[ext_resource type="Texture2D" uid="uid://bug203wy85600" path="res://haylami (1).png" id="5_cxxw8"]
+[ext_resource type="FontFile" uid="uid://cfhggohkgb7ql" path="res://KodeMono-Regular.ttf" id="6_e24yd"]
+[ext_resource type="Texture2D" uid="uid://dpa7h6vubqxfg" path="res://heart.png" id="7_b014i"]
+[ext_resource type="Texture2D" uid="uid://bw2nbusq2r0wp" path="res://damage1.png" id="8_kxv2x"]
+[ext_resource type="Texture2D" uid="uid://bfmh37w7pg3y" path="res://damage2.png" id="9_k17t1"]
+[ext_resource type="Script" uid="uid://dlt6om1ugywnu" path="res://haylami.gd" id="9_kxv2x"]
+[ext_resource type="Script" uid="uid://ddjvq56n5abdu" path="res://player_draw.gd" id="9_rbaxm"]
+[ext_resource type="Texture2D" uid="uid://dlxs3c2bhrmj3" path="res://noheart.png" id="10_0var5"]
+[ext_resource type="Texture2D" uid="uid://c4c7vgmphg2yt" path="res://zero.png" id="11_i8md4"]
+[ext_resource type="Texture2D" uid="uid://8y586ad7evmf" path="res://carrot.png" id="12_0var5"]
+[ext_resource type="Script" uid="uid://6cajn32lfmb6" path="res://carrot_area.gd" id="12_36d8b"]
+[ext_resource type="Script" uid="uid://gsg2oeaa0dv8" path="res://transformation_area.gd" id="13_mj5a2"]
+[ext_resource type="Script" uid="uid://cwvvmx061aack" path="res://haylaminode.gd" id="13_rcm65"]
+[ext_resource type="Texture2D" uid="uid://dpooeq80kc7mi" path="res://haylamifight1.png" id="16_e3mem"]
+[ext_resource type="Script" uid="uid://dkadufyybwlpl" path="res://carrot_2_area.gd" id="16_i2jby"]
+[ext_resource type="Texture2D" uid="uid://njsr3o4fdfje" path="res://haylamifight2.png" id="17_rcm65"]
+[ext_resource type="Texture2D" uid="uid://bh6axuyxp52pb" path="res://haylamifight.png" id="18_mj5a2"]
+[ext_resource type="Texture2D" uid="uid://bw2pxc7p8h4jf" path="res://irirenaball.png" id="23_iu5xb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lcuhw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lcuhw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_atbvg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_k17t1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_b014i")]
+}
+
+[sub_resource type="Animation" id="Animation_kxv2x"]
+resource_name = "damage"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3333, 0.6667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("7_b014i"), ExtResource("8_kxv2x"), ExtResource("9_k17t1"), ExtResource("10_0var5")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0var5"]
+_data = {
+&"RESET": SubResource("Animation_k17t1"),
+&"damage": SubResource("Animation_kxv2x")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ig0a"]
+size = Vector2(28, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbaxm"]
+size = Vector2(28, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iu5xb"]
+size = Vector2(28, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jfs23"]
+size = Vector2(380, 162)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e24yd"]
+size = Vector2(54, 97)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iu5xb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_cxxw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_e3mem")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_rcm65")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mj5a2")
+}],
+"loop": false,
+"name": &"transform",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7lurk"]
+size = Vector2(27, 26)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jfs23"]
+radius = 1.20416e+06
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gh722"]
+
+[node name="Character" type="Node2D"]
+scale = Vector2(1e-05, 1e-05)
+script = ExtResource("1_i8md4")
+
+[node name="playerCharacter" type="CharacterBody2D" parent="."]
+top_level = true
+position = Vector2(512, 248)
+script = ExtResource("1_lcuhw")
+
+[node name="playerSprite" type="AnimatedSprite2D" parent="playerCharacter"]
+sprite_frames = SubResource("SpriteFrames_lcuhw")
+frame_progress = 0.123987
+
+[node name="playerCamera" type="Camera2D" parent="playerCharacter"]
+position = Vector2(1, -4)
+
+[node name="health1" type="Sprite2D" parent="playerCharacter"]
+position = Vector2(-392, -264)
+texture = ExtResource("7_b014i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="playerCharacter/health1"]
+libraries = {
+&"": SubResource("AnimationLibrary_0var5")
+}
+
+[node name="health2" type="Sprite2D" parent="playerCharacter"]
+position = Vector2(-280, -264)
+texture = ExtResource("7_b014i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="playerCharacter/health2"]
+libraries = {
+&"": SubResource("AnimationLibrary_0var5")
+}
+
+[node name="health3" type="Sprite2D" parent="playerCharacter"]
+position = Vector2(-504, -264)
+texture = ExtResource("7_b014i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="playerCharacter/health3"]
+libraries = {
+&"": SubResource("AnimationLibrary_0var5")
+}
+
+[node name="Area2D" type="Area2D" parent="playerCharacter"]
+
+[node name="playerCollision" type="CollisionShape2D" parent="playerCharacter/Area2D"]
+shape = SubResource("RectangleShape2D_7ig0a")
+
+[node name="playerCollision" type="CollisionShape2D" parent="playerCharacter"]
+shape = SubResource("RectangleShape2D_rbaxm")
+
+[node name="playerDraw" type="CanvasLayer" parent="playerCharacter"]
+script = ExtResource("9_rbaxm")
+
+[node name="carrot" type="Sprite2D" parent="playerCharacter"]
+position = Vector2(384, -256)
+scale = Vector2(0.34375, 0.356771)
+texture = ExtResource("12_0var5")
+
+[node name="carrotnum" type="Sprite2D" parent="playerCharacter/carrot"]
+position = Vector2(302.546, 0)
+scale = Vector2(3.32118, 3.05923)
+texture = ExtResource("11_i8md4")
+
+[node name="playerArea" type="Area2D" parent="playerCharacter"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerCharacter/playerArea"]
+shape = SubResource("RectangleShape2D_iu5xb")
+
+[node name="healthBar" type="ProgressBar" parent="."]
+visible = false
+offset_right = 4.0
+offset_bottom = 27.0
+script = ExtResource("4_atbvg")
+metadata/_edit_use_anchors_ = true
+
+[node name="transformationArea" type="Area2D" parent="."]
+position = Vector2(1291, 2491)
+script = ExtResource("13_mj5a2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transformationArea"]
+position = Vector2(-3, -29)
+shape = SubResource("RectangleShape2D_jfs23")
+
+[node name="haylamiDialogue" type="Panel" parent="transformationArea"]
+offset_left = 56.0
+offset_top = -100.0
+offset_right = 482.0
+offset_bottom = -3.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="transformationArea/haylamiDialogue"]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 11.0
+offset_right = 394.0
+offset_bottom = 110.0
+theme_override_fonts/normal_font = ExtResource("6_e24yd")
+theme_override_font_sizes/normal_font_size = 14
+text = "Hello! I am Haylami. I need food, but it is too dangerous to go into the city. If you could get food for me, I would be very grateful. I need five carrots."
+
+[node name="haylaminode" type="Node2D" parent="transformationArea"]
+script = ExtResource("13_rcm65")
+
+[node name="haylamiArea" type="Area2D" parent="transformationArea/haylaminode"]
+script = ExtResource("9_kxv2x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="transformationArea/haylaminode/haylamiArea"]
+position = Vector2(-2, -3.5)
+shape = SubResource("RectangleShape2D_e24yd")
+
+[node name="haylamiSprite" type="AnimatedSprite2D" parent="transformationArea/haylaminode/haylamiArea"]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_iu5xb")
+animation = &"transform"
+
+[node name="carrot1Area" type="Area2D" parent="."]
+position = Vector2(3305, 2511)
+script = ExtResource("12_36d8b")
+
+[node name="carrot1Sprite" type="Sprite2D" parent="carrot1Area"]
+position = Vector2(-3.45998, -3.2)
+scale = Vector2(0.141041, 0.133333)
+texture = ExtResource("12_0var5")
+
+[node name="carrot1Collision" type="CollisionShape2D" parent="carrot1Area"]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_7lurk")
+
+[node name="carrot2Area" type="Area2D" parent="."]
+position = Vector2(3279, 2749)
+script = ExtResource("16_i2jby")
+
+[node name="carrot2Sprite" type="Sprite2D" parent="carrot2Area"]
+position = Vector2(-3.45998, -3.2)
+scale = Vector2(0.141041, 0.133333)
+texture = ExtResource("12_0var5")
+
+[node name="carrot2Collision" type="CollisionShape2D" parent="carrot2Area"]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_7lurk")
+
+[node name="carrot3Area" type="Area2D" parent="."]
+position = Vector2(4266, 2669)
+script = ExtResource("16_i2jby")
+
+[node name="carrot3Sprite" type="Sprite2D" parent="carrot3Area"]
+position = Vector2(3.97957e+07, 2.13973e+07)
+scale = Vector2(-23067.5, 25225.1)
+texture = ExtResource("12_0var5")
+
+[node name="carrot3Collision" type="CollisionShape2D" parent="carrot3Area"]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_7lurk")
+
+[node name="carrot4Area" type="Area2D" parent="."]
+position = Vector2(3674, 2257)
+script = ExtResource("16_i2jby")
+
+[node name="carrot4Sprite" type="Sprite2D" parent="carrot4Area"]
+position = Vector2(-3.45998, -3.2)
+scale = Vector2(0.141041, 0.133333)
+texture = ExtResource("12_0var5")
+
+[node name="carrot4Collision" type="CollisionShape2D" parent="carrot4Area"]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_7lurk")
+
+[node name="carrot5Area" type="Area2D" parent="."]
+position = Vector2(3388, 1527)
+script = ExtResource("16_i2jby")
+
+[node name="carrot5Sprite" type="Sprite2D" parent="carrot5Area"]
+position = Vector2(-3.45998, -3.2)
+scale = Vector2(0.141041, 0.133333)
+texture = ExtResource("12_0var5")
+
+[node name="carrot5Collision" type="CollisionShape2D" parent="carrot5Area"]
+position = Vector2(-3.5, -3)
+shape = SubResource("RectangleShape2D_7lurk")
+
+[node name="pewpew" type="RigidBody2D" parent="."]
+position = Vector2(4.62e+07, 2.33e+07)
+gravity_scale = -3.987
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="pewpew"]
+shape = SubResource("CircleShape2D_jfs23")
+
+[node name="Sprite2D" type="Sprite2D" parent="pewpew"]
+scale = Vector2(109999, 105000)
+texture = ExtResource("23_iu5xb")
+
+[node name="carr" type="Node2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="carr"]
+position = Vector2(7.52e+07, 2.26e+07)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="carr/Area2D"]
+shape = SubResource("RectangleShape2D_gh722")
+
+[node name="Sprite2D" type="Sprite2D" parent="carr/Area2D"]
+position = Vector2(-2.74995e+06, -4.74995e+06)
+scale = Vector2(28646.3, 49479.7)
+texture = ExtResource("12_0var5")
+
+[connection signal="area_entered" from="playerCharacter/Area2D" to="carrot1Area" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="playerCharacter/Area2D" to="carrot2Area" method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="playerCharacter/playerArea" to="transformationArea" method="_on_player_area_area_entered"]
+[connection signal="body_entered" from="transformationArea" to="playerCharacter" method="_on_transformation_area_body_entered"]
+[connection signal="body_entered" from="carrot1Area" to="playerCharacter" method="_on_carrot_area_body_entered"]

@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cfnfofc17ggik"]
+
+[ext_resource type="Script" uid="uid://cgx4ap665508w" path="res://solid_background.gd" id="1_t2adt"]
+[ext_resource type="FontFile" uid="uid://cfhggohkgb7ql" path="res://KodeMono-Regular.ttf" id="2_vno1p"]
+[ext_resource type="Script" uid="uid://cpegsxmcaugd" path="res://title.gd" id="3_gtard"]
+[ext_resource type="Script" uid="uid://br0tjffqs1xkg" path="res://start_button.gd" id="4_vuion"]
+
+[sub_resource type="Theme" id="Theme_0hol4"]
+default_font = ExtResource("2_vno1p")
+
+[node name="Start" type="Node2D"]
+
+[node name="Start Screen" type="CanvasLayer" parent="."]
+
+[node name="Solid Background" type="Node2D" parent="Start Screen"]
+script = ExtResource("1_t2adt")
+
+[node name="Title" type="Control" parent="Start Screen"]
+layout_mode = 3
+anchor_left = 0.365
+anchor_top = 0.252
+anchor_right = 0.518
+anchor_bottom = 0.405
+offset_left = -0.480011
+offset_top = -0.296005
+offset_right = -0.231995
+offset_bottom = 0.215973
+grow_horizontal = 2
+theme = SubResource("Theme_0hol4")
+script = ExtResource("3_gtard")
+
+[node name="Start Button" type="Button" parent="Start Screen/Title"]
+top_level = true
+layout_mode = 0
+offset_left = 472.0
+offset_top = 313.0
+offset_right = 672.0
+offset_bottom = 413.0
+text = "Start"
+script = ExtResource("4_vuion")

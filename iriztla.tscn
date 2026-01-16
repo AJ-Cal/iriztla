@@ -1,0 +1,58 @@
+[gd_scene load_steps=13 format=3 uid="uid://c8pembl5luhqj"]
+
+[ext_resource type="PackedScene" uid="uid://dpajv3ibfwbha" path="res://level_1.tscn" id="2_1y0em"]
+[ext_resource type="PackedScene" uid="uid://bp2nn04c4dgxm" path="res://level_2.tscn" id="3_2rkbw"]
+[ext_resource type="PackedScene" uid="uid://c4m7kuqwp76o0" path="res://a_2l_1.tscn" id="4_6e11g"]
+[ext_resource type="PackedScene" uid="uid://dfddgvxxpqn0v" path="res://a_2l_3.tscn" id="5_51hde"]
+[ext_resource type="PackedScene" uid="uid://cks1fqrbsvw14" path="res://a2l2.tscn" id="6_6e11g"]
+[ext_resource type="PackedScene" uid="uid://dhg1bi8jtgqct" path="res://a_3l_1.tscn" id="6_051ee"]
+[ext_resource type="PackedScene" uid="uid://c6xj6bmg6e6do" path="res://a_3l_2.tscn" id="7_2jcyx"]
+[ext_resource type="PackedScene" uid="uid://bl03lujmcbs44" path="res://a_3l_3.tscn" id="8_2i1fo"]
+[ext_resource type="PackedScene" uid="uid://yyrksh3q5c6g" path="res://a_3l_4.tscn" id="9_km47y"]
+[ext_resource type="PackedScene" uid="uid://c5xadrirlwqtn" path="res://a_3l_5.tscn" id="10_7hh73"]
+[ext_resource type="PackedScene" uid="uid://cda5yka0kwxjw" path="res://a_3l_6.tscn" id="11_iwb3e"]
+[ext_resource type="PackedScene" uid="uid://cxi6vh1g84cek" path="res://items.tscn" id="12_2i1fo"]
+
+[node name="IRIZTLA" type="Node2D"]
+
+[node name="Areas" type="Node2D" parent="."]
+
+[node name="Area1" type="Node2D" parent="Areas"]
+
+[node name="level2" parent="Areas/Area1" instance=ExtResource("3_2rkbw")]
+position = Vector2(0, 648)
+
+[node name="Level1" parent="Areas/Area1" instance=ExtResource("2_1y0em")]
+
+[node name="Area2" type="Node2D" parent="Areas"]
+
+[node name="a2l1" parent="Areas/Area2" instance=ExtResource("4_6e11g")]
+position = Vector2(-1152, 648)
+
+[node name="a2l2" parent="Areas/Area2" instance=ExtResource("6_6e11g")]
+position = Vector2(-1152, 1304)
+
+[node name="a2l3" parent="Areas/Area2" instance=ExtResource("5_51hde")]
+position = Vector2(0, 1304)
+
+[node name="Area3" type="Node2D" parent="Areas"]
+
+[node name="a3l1" parent="Areas/Area3" instance=ExtResource("6_051ee")]
+position = Vector2(2304, 1944)
+
+[node name="a3l2" parent="Areas/Area3" instance=ExtResource("7_2jcyx")]
+position = Vector2(2304, 2600)
+
+[node name="a3l3" parent="Areas/Area3" instance=ExtResource("8_2i1fo")]
+position = Vector2(3456, 2600)
+
+[node name="a3l4" parent="Areas/Area3" instance=ExtResource("9_km47y")]
+position = Vector2(3456, 1944)
+
+[node name="a3l5" parent="Areas/Area3" instance=ExtResource("10_7hh73")]
+position = Vector2(3456, 1288)
+
+[node name="a3l6" parent="Areas/Area3" instance=ExtResource("11_iwb3e")]
+position = Vector2(2304, 1288)
+
+[node name="items" parent="." instance=ExtResource("12_2i1fo")]
