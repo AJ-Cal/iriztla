@@ -5,4 +5,4 @@ func _ready():
 	add_child(button)
 
 func _button_pressed():
-	print("Hello world!")
+	visible = false
